@@ -9,6 +9,7 @@ import com.bridgelabz.model.*;
 public class AddressBookMain {
 	
 	private static List<Contacts> contacts = new ArrayList<>();
+	static Scanner input = new Scanner(System.in);
 	
 	public static void add(String str) {
 		String[] data = str.split(":");
@@ -60,11 +61,18 @@ public class AddressBookMain {
 	public static void main(String[] args) throws IOException {
 		
 		System.out.println("---------------Welcome to Address Book App------------------");
+		System.out.println();
 		
+		System.out.println("Enter the number of contacts you want to add: ");
+		int n = input.nextInt();
+		
+		while(n != 0) {
+			System.out.println("Enter firstName:LastName:Address:city:state:zip:phoneNo:email");
+			String str = input.next();
 			
-		add("vedansh:barve:udaychowk:mandla:MP:481661:7889908978:vedansh@gmail.com");
-		add("ritesh:thakre:anandnagar:balaghat:MP:677889:6778899089:ritesh@gmail.com");
-		add("ashish:singh:indrapuri:MuzaffarGanj:Bihar:987089:9078899089:ashish@gmail.com");
+			add(str);
+		}
+		
 		for(Contacts c: contacts) {
 			System.out.println(c.toString());
 		}
