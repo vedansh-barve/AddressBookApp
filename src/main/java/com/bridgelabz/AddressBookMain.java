@@ -42,6 +42,20 @@ public class AddressBookMain {
 		}
 		System.out.println("User not found");
 	}
+	
+	public static void delete(String name) {
+		
+		Iterator<Contacts> it = contacts.iterator();
+		while(it.hasNext()) {
+			Contacts c = it.next();
+			
+			if(name.equalsIgnoreCase(c.getFirstName() + " " + c.getLastName())) {
+				it.remove();
+				return;
+			}
+		}
+		System.out.println("User not found");
+	}
 
 	public static void main(String[] args) throws IOException {
 		
