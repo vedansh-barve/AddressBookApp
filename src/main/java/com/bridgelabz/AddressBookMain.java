@@ -64,16 +64,22 @@ public class AddressBookMain {
 			
 		add("vedansh:barve:udaychowk:mandla:MP:481661:7889908978:vedansh@gmail.com");
 		add("ritesh:thakre:anandnagar:balaghat:MP:677889:6778899089:ritesh@gmail.com");
-		
+		add("ashish:singh:indrapuri:MuzaffarGanj:Bihar:987089:9078899089:ashish@gmail.com");
 		for(Contacts c: contacts) {
 			System.out.println(c.toString());
 		}
 		
 		update("ritesh thakre", "ritesh:thakre:piplani:bhopal:MP:462022:6778899089:ritesh@gmail.com");
 		System.out.println();
-		
 		for(Contacts c: contacts) {
 			System.out.println(c.toString());
 		}
+		
+		System.out.println();
+		delete("ashish singh");
+		for(Contacts c: contacts) {
+			System.out.println(c.toString());
+		}
+		
 	}
 }
