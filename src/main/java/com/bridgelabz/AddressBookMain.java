@@ -19,15 +19,44 @@ public class AddressBookMain {
 		contacts.add(new Contacts(data[0], data[1], data[2], data[3], data[4], 
 				Integer.parseInt(data[5]), data[6], data[7]));
 	}
+	
+	public static void update(String name, String str) {
+		String[] data = str.split(":");
+		if(data.length != 8) {
+			throw new IllegalArgumentException("Invalid/Incomplete Input");
+		}
+		
+		for(Contacts c: contacts) {
+			if((name).equalsIgnoreCase(c.getFirstName() + " " + c.getLastName())){
+				c.setFirstName(data[0]);
+				c.setLastName(data[1]);
+				c.setAddress(data[2]);
+				c.setCity(data[3]);
+				c.setState(data[4]);
+				c.setZip(Integer.parseInt(data[5]));
+				c.setPhoneNo(data[6]);
+				c.setEmail(data[7]);
+				
+				return;
+			}
+		}
+		System.out.println("User not found");
+	}
 
 	public static void main(String[] args) throws IOException {
-			
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		
-		String line;
-		while((line = br.readLine()) != null) {
-			add(line);
+		System.out.println("---------------Welcome to Address Book App------------------");
+		
+			
+		add("vedansh:barve:udaychowk:mandla:MP:481661:7889908978:vedansh@gmail.com");
+		add("ritesh:thakre:anandnagar:balaghat:MP:677889:6778899089:ritesh@gmail.com");
+		
+		for(Contacts c: contacts) {
+			System.out.println(c.toString());
 		}
+		
+		update("ritesh thakre", "ritesh:thakre:piplani:bhopal:MP:462022:6778899089:ritesh@gmail.com");
+		System.out.println();
 		
 		for(Contacts c: contacts) {
 			System.out.println(c.toString());
