@@ -66,6 +66,14 @@ public class AddressBookMain {
 		}
 		System.out.println("User not found");
 	}
+	
+	public static List<Contacts> searchByCity(String city){
+		return contacts.stream().filter(c -> c.getCity().equalsIgnoreCase(city)).toList();
+	}
+	
+	public static List<Contacts> searchByState(String state){
+		return contacts.stream().filter(c -> c.getState().equalsIgnoreCase(state)).toList();
+	}
 
 	public static void main(String[] args) throws IOException {
 		
@@ -97,6 +105,12 @@ public class AddressBookMain {
 		for(Contacts c: contacts) {
 			System.out.println(c.toString());
 		}
+		
+		
+		System.out.println();
+		System.out.println("Filter Contacts by city: " + searchByCity("bhopal").toString());
+		System.out.println("Filter Contacts by state: " + searchByState("MP").toString());
+		
 		
 	}
 }
