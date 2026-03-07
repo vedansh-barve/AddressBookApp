@@ -17,15 +17,17 @@ public class AddressBookMain {
 			throw new IllegalArgumentException("Invalid/Incomplete Input");
 		}
 		
+		Contacts con = new Contacts(data[0], data[1], data[2], data[3], data[4], 
+				Integer.parseInt(data[5]), data[6], data[7]);
+		
 		for(Contacts c: contacts) {
-			if((c.getFirstName() + " " + c.getLastName()).equalsIgnoreCase(data[0] + " " + data[1])) {
-				System.out.println("Person already exists");
+			if(c.equals(con)) {
+				System.out.println("Person already exists: " + c.getFirstName() + " " + c.getLastName());
 				return;
 			}
 		}
 		
-		contacts.add(new Contacts(data[0], data[1], data[2], data[3], data[4], 
-				Integer.parseInt(data[5]), data[6], data[7]));
+		contacts.add(con);
 	}
 	
 	public static void update(String name, String str) {

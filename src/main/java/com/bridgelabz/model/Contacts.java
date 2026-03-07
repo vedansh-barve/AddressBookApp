@@ -92,4 +92,17 @@ public class Contacts {
 		return "Contacts [firstName=" + firstName + ", lastName=" + lastName + ", address=" + address + ", city=" + city
 				+ ", state=" + state + ", zip=" + zip + ", phoneNo=" + phoneNo + ", email=" + email + "]";
 	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if(this == obj)
+			return true;
+		
+		if(obj == null || this.getClass() != obj.getClass())
+			return false;
+		
+		Contacts con = (Contacts) obj;
+		
+		return ((con.getFirstName() + " " + con.getLastName()).equalsIgnoreCase(getFirstName() + " " + getLastName()));
+	}
 }
