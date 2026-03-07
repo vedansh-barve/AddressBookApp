@@ -101,6 +101,20 @@ public class AddressBookMain {
 		}
 		return list;
 	}
+	
+	public static Map<String,Integer> countByCity(String addressBookName){
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		
+		return ad.countByCity();
+	}
+	
+	public static Map<String,Integer> countByState(String addressBookName){
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		
+		return ad.countByState();
+	}
 
 	public static void main(String[] args) throws IOException {
 		
@@ -132,6 +146,8 @@ public class AddressBookMain {
         System.out.println("\n");
         System.out.println("MapByState : "+getMapByState("Book1"));
 		
+        System.out.println("\nCount people in city addressBook 1 : "+countByCity("Book1")); 
+        System.out.println("\nCount people in state in addressBook 1 : "+countByState("Book1"));
 		
 	}
 }

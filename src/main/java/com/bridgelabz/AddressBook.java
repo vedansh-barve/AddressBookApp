@@ -1,6 +1,7 @@
 package com.bridgelabz;
 
 import java.util.*;
+import java.util.stream.*;
 
 import com.bridgelabz.model.*;
 
@@ -186,5 +187,13 @@ public class AddressBook {
     public List<Contacts> searchByState(String state){
     	state = state.toLowerCase();
     	return mapByState.get(state);
+    }
+    
+    public Map<String,Integer> countByCity(){
+    	return mapByCity.entrySet().stream().collect(Collectors.toMap(a->a.getKey(),a->a.getValue().size()));
+    }
+	   
+    public Map<String,Integer> countByState(){
+    	return mapByState.entrySet().stream().collect(Collectors.toMap(a->a.getKey(),a->a.getValue().size()));
     }
 }
