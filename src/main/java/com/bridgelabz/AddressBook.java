@@ -200,4 +200,16 @@ public class AddressBook {
     public List<Contacts> sortByName() {
     	return contacts.stream().sorted(Comparator.comparing(Contacts::getFirstName).thenComparing(Comparator.comparing(Contacts::getLastName))).toList();
     }
+    
+    public List<Contacts> sortByCity(){
+    	return contacts.stream().sorted(Comparator.comparing(Contacts::getCity)).toList();
+    }
+	   
+    public List<Contacts> sortByState(){
+    	return contacts.stream().sorted(Comparator.comparing(Contacts::getState)).toList();
+    }
+	   
+    public List<Contacts> sortByZipCode(){
+    	return contacts.stream().sorted(Comparator.comparing(Contacts::getZip)).toList();
+    }
 }
