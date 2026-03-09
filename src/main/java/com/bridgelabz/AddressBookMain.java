@@ -1,18 +1,23 @@
 package com.bridgelabz;
-import java.util.*;
+
 import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import com.bridgelabz.model.*;
 
 public class AddressBookMain {
 	
-	static Map<String, AddressBook> addressBook = new HashMap<>();
-	static Scanner input = new Scanner(System.in);
+static Map<String,AddressBook> addressBook =new HashMap<>();
 	
 	public static void addAddress(String name) {
 		name = name.toLowerCase();
@@ -23,7 +28,6 @@ public class AddressBookMain {
 		AddressBook ad = new AddressBook(name);
 		addressBook.put(name, ad);
 	}
-	
 	public static void addContacts(String addressBookName,String con) {
 		addressBookName = addressBookName.toLowerCase();
 		AddressBook ad = addressBook.get(addressBookName);
@@ -118,11 +122,9 @@ public class AddressBookMain {
 		
 		return ad.countByState();
 	}
-	
 	public static List<Contacts> sortByName(String addressBookName){
 		addressBookName = addressBookName.toLowerCase();
 		AddressBook ad = addressBook.get(addressBookName);
-		
 		return ad.sortByName();
 	}
 	
@@ -152,13 +154,24 @@ public class AddressBookMain {
 		   System.out.println("File unable to write");
 		}
 	}
-
-	public static void main(String[] args) throws IOException {
-		
-		System.out.println("---------------Welcome to Address Book App------------------");
-		System.out.println();
-		BufferedReader read = new BufferedReader(new FileReader("input.txt"));
-        String addresBookName = read.readLine();
+	
+	public static void readCSVFile(String addressBookName,String path) throws Exception{
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		ad.readCSVFile(path);
+	}
+	
+	public static void writeCSVFile(String addressBookName,String path) throws Exception{
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		ad.writeInCsvFile(path);
+	}
+    public static void main(String[] args ) throws Exception{
+      
+        
+        BufferedReader read = new BufferedReader(new FileReader("input.txt"));
+        
+        String addresBookName = "book1";
         addAddress(addresBookName);
         String line;
         while((line=read.readLine())!=null) {
@@ -179,7 +192,7 @@ public class AddressBookMain {
         System.out.println(viewContact("book1"));
         System.out.println("\n");
         
-        addContacts("Book1","lucky:pal:berkhera:bhopal:MP:12345:83056144536:pallucky936@gmail.com");
+        addContacts("Book1","lucky,pal,berkhera,bhopal,MP,12345,83056144536,pallucky936@gmail.com");
         
         System.out.println("\nMapByCity : "+getMapByCity("book1"));
         System.out.println("\n");
@@ -194,5 +207,9 @@ public class AddressBookMain {
         System.out.println("\nsorted by zip  : "+sortByZipCode("book1"));
         
         writeFileData(addresBookName,"output.txt");
-	}
+        
+        readCSVFile("Book1","input.txt" );
+        writeCSVFile("book1", "outputCSV.txt");
+        
+    }
 }
