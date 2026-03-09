@@ -4,6 +4,7 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -400,6 +401,7 @@ public class AddressBook {
 		   gson.toJson(contacts,write);
 		   write.close();
 	   }
+	   
 	   public void addToDatabase(Contacts c) {
 		   try {
 			   SQLOperation.add(c,this.addressBookName);
@@ -407,6 +409,7 @@ public class AddressBook {
 			   System.out.println(e.getMessage());
 		   }
 	   }
+	   
 	  public List<Contacts> getAllRecordsFromDatabase(){
 		  try {
 			  return SQLOperation.getAll(addressBookName);
@@ -415,11 +418,21 @@ public class AddressBook {
 		  }
 		  return null;
 	  }
+	  
 	  public void UpdateDetails(String name ,Contacts contacts) {
 		  try {
 			  SQLOperation.updateDetailInDatabase(name, contacts);
 		  }catch(Exception e) {
 			  System.out.println(e.getMessage());
 		  }
+	  }
+	  
+	  public List<Contacts> findByDate(LocalDate date){
+		  try {
+			  return SQLOperation.getByDate(date);
+		  }catch(Exception e) {
+			  System.out.println(e.getMessage());
+		  }
+		  return null;
 	  }
 }

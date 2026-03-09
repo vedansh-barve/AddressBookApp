@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
+import java.time.LocalDate;
 
 import com.bridgelabz.model.*;
 
@@ -258,15 +259,26 @@ static Map<String,AddressBook> addressBook =new HashMap<>();
 		return null;
 	}
 	
+	public static List<Contacts> getAllByDate(String addressBookName,LocalDate date){
+		addressBookName = addressBookName.toLowerCase();
+		if(!addressBook.containsKey(addressBookName)) {
+			System.out.println("The Address Book Does not exists :");
+			return null;
+		}
+		AddressBook ad = addressBook.get(addressBookName);
+		return ad.findByDate(date);
+	}
+	
     public static void main(String[] args ) throws Exception{
       
         
-        BufferedReader read = new BufferedReader(new InputStreamReader(System.in));
+    	BufferedReader read = new BufferedReader(new InputStreamReader(System.in));
         while(true) {
         	System.out.println("Enter 1 to Add addressBook : ");
         	System.out.println("Enter 2 to Add Contacts    : ");
         	System.out.println("Enter 3 to view Contacts in database : ");
-        	System.out.println("Enter 4 to Update Exiting details :");
+        	System.out.println("Enter 4 to Update Exiting details : ");
+        	System.out.println("Enter 5 to view Contacts by date : ");
         	int a = Integer.parseInt(read.readLine());
         	if(a==1) {
         		System.out.println("Enter Address Book Name : ");
@@ -292,6 +304,14 @@ static Map<String,AddressBook> addressBook =new HashMap<>();
         		System.out.println("Enter Updated Details as [first_name,last_name,address,city,state,zip,phone_no,email]");
         		String detail = read.readLine();
         		updateContact(addressBookName, name,detail);
+        	}else if(a==5) {
+        		System.out.println("Enter AddressBook Name : ");
+        		String addressBookName = read.readLine();
+        		System.out.println("Enter date in (YYYY-MM-DD) : ");
+        		String date = read.readLine();
+        		  for(Contacts c: getAllByDate(addressBookName,LocalDate.parse(date))) {
+          	    	System.out.println(c.toString());
+          	    }
         	}else {
         		break;
         	}

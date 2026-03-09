@@ -1,10 +1,12 @@
 package com.bridgelabz.database;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -76,5 +78,30 @@ public class SQLOperation {
     	catch(Exception e) {
     		System.out.println(e.getMessage());
     	}
+    }
+    
+    public static List<Contacts> getByDate(LocalDate date) throws SQLException{
+    	List<Contacts> result = new ArrayList<>();
+    	con = ConnectDatabase.getConnection();
+    	String query = "Select * from contacts where data = ?";
+    	PreparedStatement ps = con.prepareStatement(query);
+    	ps.setDate(1, Date.valueOf(date));
+    	ResultSet res = ps.executeQuery();
+    	
+    	while(res.next()) {
+    		Contacts temp = new Contacts();
+  		  temp.setFirstName(res.getString("first_name"));
+  		  temp.setLastName(res.getString("last_name"));
+  		  temp.setAddress(res.getString("address"));
+  		  temp.setCity(res.getString("city"));
+  		  temp.setState(res.getString("state"));
+  		  temp.setZip(res.getInt("zip"));
+  		  temp.setPhoneNo(res.getString("phone_no"));
+  		  temp.setEmail(res.getString("email"));
+  		  temp.setDate(LocalDate.parse(res.getDate("date").toString()));
+  		  
+  		  result.add(temp);
+    	}
+    	return result;
     }
 }
