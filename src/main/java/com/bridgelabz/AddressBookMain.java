@@ -166,6 +166,18 @@ static Map<String,AddressBook> addressBook =new HashMap<>();
 		AddressBook ad = addressBook.get(addressBookName);
 		ad.writeInCsvFile(path);
 	}
+	
+	public static void readJSONFile(String addressBookName,String path) throws Exception{
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		ad.readJsonFile(path);
+	}
+	public static void writeJSONFile(String addressBookName,String path) throws Exception{
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		ad.writeJsonFile(path);
+	}
+	
     public static void main(String[] args ) throws Exception{
       
         
