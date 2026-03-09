@@ -2,6 +2,8 @@ package com.bridgelabz;
 
 import java.util.*;
 import java.util.stream.*;
+import java.io.FileOutputStream;
+import java.io.IOException;
 
 import com.bridgelabz.model.*;
 
@@ -211,5 +213,12 @@ public class AddressBook {
 	   
     public List<Contacts> sortByZipCode(){
     	return contacts.stream().sorted(Comparator.comparing(Contacts::getZip)).toList();
+    }
+    
+    public void writeInfile(String s) throws IOException{
+    	FileOutputStream file = new FileOutputStream(s);
+    	for(Contacts c: contacts) {
+    		file.write(c.toString().getBytes());
+    	}
     }
 }

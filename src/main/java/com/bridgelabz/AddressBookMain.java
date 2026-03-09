@@ -2,6 +2,9 @@ package com.bridgelabz;
 import java.util.*;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 
 import com.bridgelabz.model.*;
@@ -140,37 +143,48 @@ public class AddressBookMain {
 		AddressBook ad = addressBook.get(addressBookName);
 		return ad.sortByZipCode();
 	}
+	public static void writeFileData(String addressBookName,String path) {
+		addressBookName = addressBookName.toLowerCase();
+		AddressBook ad = addressBook.get(addressBookName);
+		try {
+			ad.writeInfile(path);
+		} catch (IOException e) {
+		   System.out.println("File unable to write");
+		}
+	}
 
 	public static void main(String[] args) throws IOException {
 		
 		System.out.println("---------------Welcome to Address Book App------------------");
 		System.out.println();
-		addAddress("Book1");
-		
-		addContacts("Book1","vedansh:barve:indrapuri:bhopal:MP:897867:78956144536:vedansh@936@gmail.com");
-        addContacts("Book1","Ritesh:thakre:piplani:jabalpur:MP:962022:62564122121:ritesh@gmail.com");
-        addContacts("Book1", "nageshwar:patel:maiyar:katni:MP:11111:7845129654:nageshwar@gmail.com");
-        addContacts("Book1","vedansh:barve:indrapuri:bhopal:MP:897867:78956144536:vedansh@936@gmail.com");
+		BufferedReader read = new BufferedReader(new FileReader("input.txt"));
+        String addresBookName = read.readLine();
+        addAddress(addresBookName);
+        String line;
+        while((line=read.readLine())!=null) {
+        	addContacts(addresBookName,line);
+        }
+        System.out.println("\n");
+        System.out.println(viewContact("book1"));
+        System.out.println("\n");
+        
+        updateContact("Book1","Himesh kurmi", "Himesh:kurmi:Anand Nager:Bhopal:MH:462022:89564122121:himeshkurmi@gmail.com");
+        System.out.println("\n");
+        System.out.println(viewContact("book1"));
+        System.out.println("\n");
+        
+        deleteContact("book1", "lucky pal");
         
         System.out.println("\n");
         System.out.println(viewContact("book1"));
         System.out.println("\n");
         
-        updateContact("Book1","Ritesh thakre", "Ritesh:thakre:piplani:jabalpur:MP:962022:62564122121:ritesh@gmail.com");
-        System.out.println("\n");
-        System.out.println(viewContact("book1"));
-        System.out.println("\n");
+        addContacts("Book1","lucky:pal:berkhera:bhopal:MP:12345:83056144536:pallucky936@gmail.com");
         
-        deleteContact("book1", "nageshwar patel");
-        
-        System.out.println("\n");
-        System.out.println(viewContact("book1"));
-        System.out.println("\n");
-        
-        System.out.println("MapByCity : "+getMapByCity("book1"));
+        System.out.println("\nMapByCity : "+getMapByCity("book1"));
         System.out.println("\n");
         System.out.println("MapByState : "+getMapByState("Book1"));
-		
+        
         System.out.println("\nCount people in city addressBook 1 : "+countByCity("Book1")); 
         System.out.println("\nCount people in state in addressBook 1 : "+countByState("Book1"));
         
@@ -178,6 +192,7 @@ public class AddressBookMain {
         System.out.println("\nsorted by city : "+sortByCity("book1"));
         System.out.println("\nsorted by state: "+sortByState("Book1"));
         System.out.println("\nsorted by zip  : "+sortByZipCode("book1"));
-		
+        
+        writeFileData(addresBookName,"output.txt");
 	}
 }
