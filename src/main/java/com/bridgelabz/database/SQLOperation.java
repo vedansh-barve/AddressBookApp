@@ -8,7 +8,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.bridgelabz.model.*;
 
@@ -103,5 +105,41 @@ public class SQLOperation {
   		  result.add(temp);
     	}
     	return result;
+    }
+    
+    public static Map<String, Integer> countContactsByState(){
+    	Map<String, Integer> map = new HashMap<>();
+    	try {
+    		con = ConnectDatabase.getConnection();
+    		String query = "Select state, COUNT(*) as total_contacts from contacts GROUP BY state";
+    		PreparedStatement ps = con.prepareStatement(query);
+    		ResultSet res = ps.executeQuery();
+    		
+    		while(res.next()) {
+    			map.put(res.getString("state"), res.getInt("total_contacts"));
+    		}
+    	}
+    	catch(Exception e) {
+    		e.printStackTrace();
+    	}
+    	return map;
+    }
+    
+    public static Map<String, Integer> countContactsByCity(){
+    	Map<String, Integer> map = new HashMap<>();
+    	try {
+    		con = ConnectDatabase.getConnection();
+    		String query = "Select city, COUNT(*) AS total_contacts from contacts GROUP BY city";
+    		PreparedStatement ps = con.prepareStatement(query);
+    		ResultSet res = ps.executeQuery();
+    		
+    		while(res.next()) {
+    			map.put(res.getString("city"), res.getInt("total_contacts"));
+    		}
+    	}
+    	catch(Exception e) {
+    		e.printStackTrace();
+    	}
+    	return map;
     }
 }
