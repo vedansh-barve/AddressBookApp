@@ -172,56 +172,58 @@ static Map<String,AddressBook> addressBook =new HashMap<>();
 		AddressBook ad = addressBook.get(addressBookName);
 		ad.readJsonFile(path);
 	}
+	
 	public static void writeJSONFile(String addressBookName,String path) throws Exception{
 		addressBookName = addressBookName.toLowerCase();
 		AddressBook ad = addressBook.get(addressBookName);
 		ad.writeJsonFile(path);
 	}
 	
+	public static List<Contacts> getAllContacts(String addressBookName){
+		try {
+			addressBookName = addressBookName.toLowerCase();
+			if(!addressBook.containsKey(addressBookName)) {
+				System.out.println("The Address Book Does not exists :");
+				return null;
+			}
+			AddressBook ad = addressBook.get(addressBookName);
+			return ad.getAllRecordsFromDatabase();
+		}catch(Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return null;
+	}
+	
     public static void main(String[] args ) throws Exception{
       
         
-        BufferedReader read = new BufferedReader(new FileReader("input.txt"));
-        
-        String addresBookName = "book1";
-        addAddress(addresBookName);
-        String line;
-        while((line=read.readLine())!=null) {
-        	addContacts(addresBookName,line);
+    	BufferedReader read = new BufferedReader(new InputStreamReader(System.in));
+        while(true) {
+        	System.out.println("Enter 1 to Add addressBook : ");
+        	System.out.println("Enter 2 to Add Contacts    : ");
+        	System.out.println("Enter 3 to view Contacts in database : ");
+        	int a = Integer.parseInt(read.readLine());
+        	if(a==1) {
+        		System.out.println("Enter Address Book Name : ");
+        		String s = read.readLine();
+        		addAddress(s);
+        	}else if(a==2) {
+        		System.out.println("Enter AddressBook Name : ");
+        		String adBook = read.readLine();
+        		System.out.println("Enter Contacts Detail as [first_name,last_name,address,city,state,zip,phone_no,email]");
+        		String s = read.readLine();
+        	    addContacts(adBook, s);
+        	}else if(a==3) {
+        		System.out.println("Enter AddressBook Name : ");
+        		String addBook = read.readLine();
+        	    for(Contacts c: getAllContacts(addBook)) {
+        	    	System.out.println(c.toString());
+        	    }
+        	}else {
+        		System.out.println("Exited AddressBook application");
+        		break;
+        	}
         }
-        System.out.println("\n");
-        System.out.println(viewContact("book1"));
-        System.out.println("\n");
-        
-        updateContact("Book1","Himesh kurmi", "Himesh:kurmi:Anand Nager:Bhopal:MH:462022:89564122121:himeshkurmi@gmail.com");
-        System.out.println("\n");
-        System.out.println(viewContact("book1"));
-        System.out.println("\n");
-        
-        deleteContact("book1", "lucky pal");
-        
-        System.out.println("\n");
-        System.out.println(viewContact("book1"));
-        System.out.println("\n");
-        
-        addContacts("Book1","lucky,pal,berkhera,bhopal,MP,12345,83056144536,pallucky936@gmail.com");
-        
-        System.out.println("\nMapByCity : "+getMapByCity("book1"));
-        System.out.println("\n");
-        System.out.println("MapByState : "+getMapByState("Book1"));
-        
-        System.out.println("\nCount people in city addressBook 1 : "+countByCity("Book1")); 
-        System.out.println("\nCount people in state in addressBook 1 : "+countByState("Book1"));
-        
-        System.out.println("\nsorted by name : "+sortByName("Book1"));
-        System.out.println("\nsorted by city : "+sortByCity("book1"));
-        System.out.println("\nsorted by state: "+sortByState("Book1"));
-        System.out.println("\nsorted by zip  : "+sortByZipCode("book1"));
-        
-        writeFileData(addresBookName,"output.txt");
-        
-        readCSVFile("Book1","input.txt" );
-        writeCSVFile("book1", "outputCSV.txt");
         
     }
 }

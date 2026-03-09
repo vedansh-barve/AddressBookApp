@@ -18,6 +18,7 @@ import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
 
 import com.bridgelabz.model.*;
+import com.bridgelabz.database.*;
 
 
 public class AddressBook {
@@ -400,4 +401,21 @@ public class AddressBook {
 		   gson.toJson(contacts,write);
 		   write.close();
 	   }
+	   
+	   public void addToDatabase(Contacts c) {
+		   try {
+			   SQLOperation.add(c,this.addressBookName);
+		   }catch(Exception e) {
+			   System.out.println(e.getMessage());
+		   }
+	   }
+	   
+	  public List<Contacts> getAllRecordsFromDatabase(){
+		  try {
+			  return SQLOperation.getAll(addressBookName);
+		  }catch(Exception e) {
+			  System.out.println(e.getMessage());
+		  }
+		  return null;
+	  }
 }
