@@ -35,7 +35,7 @@ public class SQLOperation {
   	  }
   	 
     }
-    public static  List<Contacts> getAll(String s) throws SQLException {
+    public static List<Contacts> getAll(String s) throws SQLException {
   	  List<Contacts> list = new ArrayList<>();
   	  con = ConnectDatabase.getConnection();
   	  String url = "Select * from contacts where addressBooktype = ?";
@@ -56,5 +56,25 @@ public class SQLOperation {
   		  list.add(temp);
   	  }
   	  return list;
+    }
+    
+    public static void updateDetailInDatabase(String name, Contacts contacts) {
+    	try {
+    		con = ConnectDatabase.getConnection();
+    		String query = "Update contacts set last_name = ?, address = ?, city = ?, state = ?, zip = ?, phone_no = ?, email = ? where first_name = ?";
+    		PreparedStatement ps = con.prepareStatement(query);
+    		ps.setString(1,  contacts.getLastName());
+    		ps.setString(2, contacts.getAddress());
+    		ps.setString(3, contacts.getCity());
+    		ps.setString(4, contacts.getState());
+    		ps.setInt(5, contacts.getZip());
+    		ps.setString(6, contacts.getPhoneNo());
+    		ps.setString(7, contacts.getEmail());
+    		ps.setString(8, name);
+    		int set = ps.executeUpdate();
+    	}
+    	catch(Exception e) {
+    		System.out.println(e.getMessage());
+    	}
     }
 }
